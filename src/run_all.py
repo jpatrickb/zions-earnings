@@ -1,4 +1,4 @@
-"""Rebuild everything from SEC EDGAR:  python -I src/run_all.py [--skip-fetch]
+"""Rebuild everything from SEC EDGAR:  uv run python -I src/run_all.py [--skip-fetch]
 
 Steps: fetch filings -> XBRL facts -> income statements -> segments -> yields -> fee products -> validation -> workbook.
 If vba/vbaProject.bin exists (see README), the macro-enabled .xlsm is rebuilt too.

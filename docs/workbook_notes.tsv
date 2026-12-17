@@ -22,5 +22,5 @@ By affiliate bank	Segment tables: Zions Bank (UT/ID/WY), California Bank & Trust
 2018 Q4	Zions merged its holding company and affiliate banks into a single national bank (ZB, N.A.) at the end of 2018 but kept reporting the affiliate brands as segments; check the Events sheet for later structural changes.
 
 # How the data was built
-Pipeline	Python scripts in src/ download every 10-K / 10-Q from SEC EDGAR, parse the printed tables (plain-text 1990s, HTML 2000s, inline XBRL 2010s) with one label-based extractor, normalize line items to stable series, derive quarters, and cross-check against SEC XBRL. Run: python -I src/run_all.py
+Pipeline	Python scripts in src/ download every 10-K / 10-Q from SEC EDGAR, parse the printed tables (plain-text 1990s, HTML 2000s, inline XBRL 2010s) with one label-based extractor, normalize line items to stable series, derive quarters, and cross-check against SEC XBRL. Run: uv run python -I src/run_all.py
 Tracing	Every value in the Data sheet carries the accession number and EDGAR folder of the filing it came from.

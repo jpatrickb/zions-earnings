@@ -12,10 +12,10 @@ plus an Excel explorer workbook.
 
 ## Rebuild
 Only inputs are tracked in git (code, reference data, notes). Filings, intermediate tables and workbooks are regenerated.
+Requires [uv](https://docs.astral.sh/uv/); it installs the right Python and the locked dependencies on first run.
 ```
-python -m venv .venv && .venv/bin/pip install -r requirements.txt
-python -I src/run_all.py              # download filings + rebuild everything (~15 min, polite SEC rate limit)
-python -I src/run_all.py --skip-fetch # rebuild from data/raw only
+uv run python -I src/run_all.py              # download filings + rebuild everything (~15 min, polite SEC rate limit)
+uv run python -I src/run_all.py --skip-fetch # rebuild from data/raw only
 ```
 Intermediate tidy tables are in `data/interim/*.parquet`; validation reports are `data/interim/validation_*.csv`.
 Events used for chart shading are in `data/reference/events.csv` (also editable inside the workbook).
@@ -26,4 +26,4 @@ A VBA project can only be produced by Excel itself, so:
 1. Open `output/Zions_Earnings_Explorer.xlsx` in Excel, press Alt+F11, then File > Import File... > `vba/ZionsExplorer.bas`.
 2. Save as *Excel Macro-Enabled Workbook* (`output/Zions_Earnings_Explorer.xlsm`). That file is ready to share.
 3. (Optional, so future rebuilds include the macros automatically)
-   `.venv/bin/vba_extract.py output/Zions_Earnings_Explorer.xlsm` and move the resulting `vbaProject.bin` into `vba/`.
+   `uv run vba_extract.py output/Zions_Earnings_Explorer.xlsm` and move the resulting `vbaProject.bin` into `vba/`.
