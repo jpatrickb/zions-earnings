@@ -1,0 +1,15 @@
+# Generated outputs: everything below is rebuilt by `python -I src/run_all.py`
+# filings downloaded from SEC EDGAR (src/fetch.py)
+data/raw/
+# parsed / normalized tables and validation reports
+data/interim/
+# Excel workbooks
+output/
+
+# Environment
+.venv/
+__pycache__/
+*.pyc
+
+# Excel lock files
+~$*

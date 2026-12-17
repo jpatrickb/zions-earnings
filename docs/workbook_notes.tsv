@@ -1,0 +1,26 @@
+# What is in this workbook
+Scope	Zions Bancorporation (SEC CIK 109380) consolidated income statement 1991-2026, affiliate-bank segment results 1998-2026, average balances / yields 1995-2026 (loan types from 2014), and customer-related fee revenue by product and bank 2019 Q3-2026 Q3.
+Units	$ millions unless the Series/unit row says otherwise. Yields are annualized percentages on a taxable-equivalent basis. EPS and share counts are as reported (not adjusted for the 1997 4-for-1 split or other splits).
+Frequency	Quarterly and annual. Monthly results are not published by Zions. Q4 is derived as full year minus nine-month YTD (column 'derived' in the Data sheet flags every derived value).
+
+# Bases
+Restated (comparable)	Each fiscal year as shown one year later as the prior-year comparative in the following year's filings. All four quarters and the year come from the same vintage, so they add up and absorb reclassifications and pooling-of-interests restatements. Latest year falls back to first-reported.
+As first reported	The value in the first filing that covered the period. Use it to see what investors saw at the time; acquisitions accounted for as poolings (1990s) are NOT folded into prior periods here.
+
+# Breakdowns
+By product	(1) Noninterest income by fee family, harmonized across 30 years of line-item names (Chart 4). (2) ASC 606 customer-related fees by product AND bank from XBRL, 2019 Q3+ (Chart 5). (3) Interest income by asset type (loans, securities, money market) on the income statement.
+By customer group	Zions does not report results by commercial / small business / individual. The closest disclosed proxy is the loan book by type in the average-balance table: Commercial (C&I, owner-occupied, municipal; includes small-business and PPP loans), Commercial real estate, Consumer (mortgages, home equity, other) - interest, balances and yields from 2014. Fee products 'Commercial account fees' vs 'Retail and business banking fees' give a second proxy.
+By affiliate bank	Segment tables: Zions Bank (UT/ID/WY), California Bank & Trust, Amegy (TX, from Dec 2005), National Bank of Arizona, Nevada State Bank, Vectra (CO/NM), Commerce Bank of Washington (and Oregon), Other (holding company, treasury, eliminations). Segment reporting starts with 1998 annual figures (SFAS 131).
+
+# Series breaks to keep in mind
+1997-1999	Large pooling-of-interests mergers (Vectra, GB Bancorp, Sumitomo Bank of California, ...) restated prior years; 'Restated' basis includes them, 'As first reported' does not.
+2005 Q4	Amegy acquisition (closed Dec 3 2005) - step change in totals and a new segment.
+2009-2014	FDIC-assisted acquisitions and restatement vintages: a few restated values differ slightly from SEC XBRL (see validation).
+2016	Segment results restated for a new funds-transfer-pricing method; bank-level NII before/after is not perfectly comparable.
+2018 Q3 / 2019 Q3	Noninterest income categories redefined (restated back to 2018 Q3). Fee families before and after are approximately but not exactly comparable.
+2020-2022	PPP loans are included in Commercial (PPP and non-PPP rows summed).
+2018 Q4	Zions merged its holding company and affiliate banks into a single national bank (ZB, N.A.) at the end of 2018 but kept reporting the affiliate brands as segments; check the Events sheet for later structural changes.
+
+# How the data was built
+Pipeline	Python scripts in src/ download every 10-K / 10-Q from SEC EDGAR, parse the printed tables (plain-text 1990s, HTML 2000s, inline XBRL 2010s) with one label-based extractor, normalize line items to stable series, derive quarters, and cross-check against SEC XBRL. Run: python -I src/run_all.py
+Tracing	Every value in the Data sheet carries the accession number and EDGAR folder of the filing it came from.
