@@ -1,6 +1,6 @@
 import csv, os, sys
 
-OUT = "/home/jpatrickb/Projects/zions-earnings/data/reference/events.csv"
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "data", "reference", "events.csv")
 A, D, C, M, R, F = "Acquisition", "Divestiture", "Corporate structure", "Macro shock", "Regulatory/accounting", "Rate cycle"
 FED_OMO = "https://www.federalreserve.gov/monetarypolicy/openmarket.htm"
 FED_OMO_ARCH = "https://www.federalreserve.gov/monetarypolicy/openmarket_archive.htm"
